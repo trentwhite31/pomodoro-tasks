@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus — Pomodoro & Tasks</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Focus</h1>
+      <div class="streak" id="streak">🔥 0 day streak</div>
+    </header>
+
+    <section class="timer-card">
+      <div class="mode-tabs">
+        <button class="mode-btn active" data-mode="focus" data-mins="25">Focus</button>
+        <button class="mode-btn" data-mode="short" data-mins="5">Short Break</button>
+        <button class="mode-btn" data-mode="long" data-mins="15">Long Break</button>
+      </div>
+
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 200 200">
+          <circle class="ring-bg" cx="100" cy="100" r="90"></circle>
+          <circle class="ring-progress" id="ringProgress" cx="100" cy="100" r="90"></circle>
+        </svg>
+        <div class="time-display" id="timeDisplay">25:00</div>
+      </div>
+
+      <div class="controls">
+        <button id="startBtn" class="primary">Start</button>
+        <button id="resetBtn">Reset</button>
+      </div>
+
+      <div class="session-count" id="sessionCount">Sessions completed today: 0</div>
+    </section>
+
+    <section class="tasks-card">
+      <h2>Today's Tasks</h2>
+      <form id="taskForm" class="task-form">
+        <input type="text" id="taskInput" placeholder="Add a task…" autocomplete="off" />
+        <button type="submit">Add</button>
+      </form>
+      <ul id="taskList" class="task-list"></ul>
+      <div class="task-footer">
+        <span id="taskProgress">0 / 0 done</span>
+        <button id="clearDone" class="ghost">Clear completed</button>
+      </div>
+    </section>
+  </div>
+
+  <audio id="dingSound" preload="auto">
+    <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=" type="audio/wav">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
